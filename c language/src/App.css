@@ -1,0 +1,167 @@
+/* Mobile Sizing and Layout Styling overrides */
+
+/* Hide breadcrumbs on tablets/mobile screens to prevent header layout wrapping issues */
+@media (max-width: 1024px) {
+  .breadcrumbs {
+    display: none !important;
+  }
+}
+
+@media (max-width: 992px) {
+  :root {
+    --sidebar-width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Collapse Sidebar by default on mobile */
+  .sidebar-container {
+    transform: translateX(-100%);
+    box-shadow: none;
+    transition: transform var(--transition-normal);
+  }
+
+  .sidebar-container.mobile-open {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Header adjustments */
+  .header-container {
+    left: 0 !important;
+    padding: 0 16px !important;
+  }
+
+  /* Hamburger Toggle button show */
+  .header-container button[title="Toggle Sidebar"] {
+    display: flex !important;
+  }
+
+  /* Content area full width */
+  .content-container {
+    margin-left: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-top: 90px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .content-container article {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Responsive Headings to prevent text overflow */
+  .content-container h1 {
+    font-size: 26px !important;
+  }
+  .content-container h3, .content-container h2 {
+    font-size: 18px !important;
+  }
+
+  /* Hide progress text on small mobile screens, show just the radial graph */
+  .progress-badge span {
+    display: none;
+  }
+}
+
+.main-layout {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Sidebar Backdrop styling for Mobile View Drawer */
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(9, 13, 22, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 95;
+  animation: fadeIn var(--transition-fast) forwards;
+}
+
+@media (min-width: 769px) {
+  .sidebar-backdrop {
+    display: none;
+  }
+}
+
+/* Sidebar Interactive Element Styling fixes */
+.sidebar-search-input:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px var(--primary-light) !important;
+}
+
+.sidebar-section-header {
+  transition: background-color 0.2s;
+}
+
+.sidebar-section-header:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Pagination scaling for small devices */
+@media (max-width: 480px) {
+  .pagination {
+    gap: 8px;
+  }
+  .pagination button {
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Micro-animations and Hover states */
+.topic-item-hover {
+  border-radius: 0 8px 8px 0;
+  transition: all 0.2s ease-in-out;
+}
+
+.topic-item-hover:hover {
+  background-color: var(--bg-hover) !important;
+  padding-left: 18px !important;
+}
+
+.copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.copy-btn:active {
+  transform: scale(0.95);
+}
+
+.themeBtn:hover, .pageBtn:hover, .optionItem:hover {
+  background-color: var(--bg-hover) !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.themeBtn:active, .pageBtn:active, .optionItem:active {
+  transform: translateY(0);
+}
+
+.quiz-card {
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* Custom scrollbar adjustments for sidebar elements */
+.sidebar-scrollable::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-scrollable::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
